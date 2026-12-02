@@ -1,0 +1,61 @@
+<mujoco model="so_arm100_simplified_core">
+  <compiler angle="radian" meshdir="./"/>
+
+  <asset>
+    <mesh name="AAA" content_type="model/stl" file="meshes/AAA.stl"/>
+    <mesh name="BBB" content_type="model/stl" file="meshes/BBB.stl"/>
+    <mesh name="CCC" content_type="model/stl" file="meshes/CCC.stl"/>
+    <mesh name="CCC2" content_type="model/stl" file="meshes/CCC2.stl"/>
+    <mesh name="DDD" content_type="model/stl" file="meshes/DDD.stl"/>
+    <mesh name="EEE" content_type="model/stl" file="meshes/EEE.stl"/>
+    <mesh name="FFF" content_type="model/stl" file="meshes/FFF.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="1 1 0.05" type="plane" conaffinity="2" rgba="0.8 0.8 0.8 1"/>
+    <light pos="0 0 1.5"/>
+    <body name="Base">
+      <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.85 0.55 0.25 1" density="600" mesh="AAA"/>
+      <body name="yao" pos="-0.013 0 0.0265" quat="0.707388 0 -0.706825 0">
+        <joint name="Rotation" range="-1.57 1.57" actuatorfrcrange="-35 35" armature="0.01" damping="0.5" axis="1 0 0"/>
+        <geom pos="-4.3715e-16 -1.6263e-18 -2.08167e-17" quat="1 0 0 0" type="mesh" contype="2" rgba="0.85 0.55 0.25 1" density="600" mesh="BBB"/>
+        <body name="jian1" pos="0.081 0 0" quat="0.707388 0 0.706825 0">
+          <joint name="Rotation2" range="-1.57 1.57" actuatorfrcrange="-35 35" armature="0.01" damping="0.5" axis="0 1 0"/>
+          <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.85 0.55 0.25 1" density="600" mesh="CCC"/>
+          <body name="jian2" pos="0 0 0.118">
+            <joint name="Rotation3" range="-1.57 1.57" actuatorfrcrange="-35 35" armature="0.01" damping="0.5" axis="0 1 0"/>
+            <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.85 0.55 0.25 1" density="600" mesh="CCC2"/>
+            <body name="wan" pos="0 0 0.118">
+              <joint name="Rotation4" range="-1.57 1.57" actuatorfrcrange="-35 35" armature="0.01" damping="0.5" axis="0 1 0"/>
+              <geom quat="1 0 0 0" type="mesh" contype="2" rgba="0.85 0.55 0.25 1" density="600" mesh="DDD"/>
+              <body name="wan2" pos="0 0 0.0635">
+                <joint name="Rotation5" range="-1.57 1.57" actuatorfrcrange="-35 35" armature="0.01" damping="0.5"/>
+                <geom type="mesh" contype="0" conaffinity="0" rgba="0.85 0.55 0.25 1" density="600" mesh="EEE"/>
+                <geom name="finger_fixed" size="0.009 0.006 0.03" pos="0 0.02 0.0759" quat="0.997282 0.0736832 0 0" type="box" contype="2" condim="4" friction="1.5 0.02 0.002" solref="0.004" rgba="0.15 0.15 0.15 0.6" density="0"/>
+                <geom name="palm" size="0.015 0.02 0.004" pos="0 0 0.037" type="box" contype="2" condim="4" friction="1.5 0.02 0.002" solref="0.004" rgba="0.15 0.15 0.15 0.6" density="0"/>
+                <body name="zhua" pos="0 -0.0132 0.021">
+                  <joint name="Rotation6" range="0 1.57" actuatorfrcrange="-35 35" armature="0.01" damping="0.5" axis="1 0 0"/>
+                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.85 0.55 0.25 1" density="600" mesh="FFF"/>
+                  <geom name="finger_moving" size="0.009 0.006 0.025" pos="0 0.0082 0.0599" quat="0.99692 -0.0784194 0 0" type="box" contype="2" condim="4" friction="1.5 0.02 0.002" solref="0.004" rgba="0.15 0.15 0.15 0.6" density="0"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="cube" pos="0 0.22 0.0125">
+      <joint name="cube_free" type="free"/>
+      <geom name="cube" size="0.0125 0.0125 0.0125" type="box" conaffinity="3" condim="4" friction="1 0.01 0.001" rgba="0.2 0.5 0.9 1" mass="0.03"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="act_Rotation" joint="Rotation" ctrlrange="-1.57 1.57" ctrllimited="true" forcelimited="true" forcerange="-5 5" input="pos" biastype="affine" gainprm="30" biasprm="0 -30 -1"/>
+    <general name="act_Rotation2" joint="Rotation2" ctrlrange="-1.57 1.57" ctrllimited="true" forcelimited="true" forcerange="-5 5" input="pos" biastype="affine" gainprm="30" biasprm="0 -30 -1"/>
+    <general name="act_Rotation3" joint="Rotation3" ctrlrange="-1.57 1.57" ctrllimited="true" forcelimited="true" forcerange="-5 5" input="pos" biastype="affine" gainprm="30" biasprm="0 -30 -1"/>
+    <general name="act_Rotation4" joint="Rotation4" ctrlrange="-1.57 1.57" ctrllimited="true" forcelimited="true" forcerange="-5 5" input="pos" biastype="affine" gainprm="30" biasprm="0 -30 -1"/>
+    <general name="act_Rotation5" joint="Rotation5" ctrlrange="-1.57 1.57" ctrllimited="true" forcelimited="true" forcerange="-5 5" input="pos" biastype="affine" gainprm="30" biasprm="0 -30 -1"/>
+    <general name="act_gripper" joint="Rotation6" ctrlrange="0 1.57" ctrllimited="true" forcelimited="true" forcerange="-1 1" input="pos" biastype="affine" gainprm="10" biasprm="0 -10 -0.3"/>
+  </actuator>
+</mujoco>

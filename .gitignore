@@ -1,0 +1,70 @@
+# ============================================================
+#  Learning 仓库的 .gitignore
+#  规则：一行一个模式；# 开头是注释；末尾带 / 表示目录；
+#        ! 开头表示“例外，不要忽略”
+# ============================================================
+
+# ---------- 密钥与隐私（千万不要上传） ----------
+id_rsa
+id_ed25519
+id_ecdsa
+*.pem
+*.key
+.env
+.env.*
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------- Python 虚拟环境 ----------
+venv/
+.venv/
+env/
+*_env/
+
+# ---------- ROS2 工作空间（colcon build 生成，可随时重新编译） ----------
+build/
+install/
+log/
+
+# ---------- MuJoCo ----------
+MUJOCO_LOG.TXT
+.arm_tmp.urdf
+*.mjb
+
+# ---------- 仿真录制 / 数据集（体积大，需要时单独存放） ----------
+*.mp4
+*.avi
+*.bag
+*.db3
+*.mcap
+*.hdf5
+*.h5
+
+# ---------- 训练产物（模型权重、日志） ----------
+*.pt
+*.pth
+*.ckpt
+*.onnx
+wandb/
+runs/
+outputs/
+
+# ---------- Node.js（urdf-playground 是网页项目） ----------
+node_modules/
+dist/
+
+# ---------- 编辑器 ----------
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+.directory
